@@ -1,0 +1,11 @@
+[Unit]
+Description=Bathroom disco button
+After=pipewire.service
+
+[Service]
+ExecStart=/usr/bin/python3 __DIR__/disco.py --config __DIR__/config.toml
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

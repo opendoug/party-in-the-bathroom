@@ -1,0 +1,46 @@
+# Bathroom disco settings - one of these per Pi / bathroom.
+# After editing:  systemctl --user restart disco
+
+name = "Bathroom 1"
+
+[show]
+seconds = 15            # how long the party lasts
+fade_out_seconds = 2    # music fades out over the last N seconds (0 = hard stop)
+cooldown_seconds = 10   # button is ignored for this long after a show ends
+
+[button]
+gpio = 17               # button between GPIO17 (physical pin 11) and GND (pin 9)
+min_press_ms = 50       # ignore blips shorter than this (long wire runs pick up noise)
+
+[disco]
+gpio = 27               # drives the disco ball's power relay (physical pin 13)
+active_high = true      # set false if your relay module turns ON when the pin is LOW
+
+[audio]
+volume = 80             # 0-100 (mpv volume; also check the amp's knob)
+device = ""             # blank = system default. List options with: mpv --audio-device=help
+
+[media]
+# Checked top to bottom; the first folder containing music is used.
+# "*" matches any user name, so a USB stick named DISCO is found automatically.
+folders = [
+  "/media/*/DISCO",
+  "/mnt/disco",
+  "~/disco-media",
+]
+
+[lights]
+# "shelly" = Shelly smart relay behind the bathroom light switch (recommended)
+# "relay"  = electrician-installed relay driven from a GPIO pin
+# "none"   = leave the lights alone
+mode = "none"
+
+# --- shelly mode ---
+shelly_host = "192.168.1.50"   # give the Shelly a fixed IP / DHCP reservation
+shelly_generation = 2          # 1 = original Shelly 1/1PM; 2 = Plus, Pro, Gen3, Gen4
+shelly_switch_id = 0
+failsafe_extra_seconds = 5     # Shelly turns lights back on by itself after show + this
+
+# --- relay mode ---
+relay_gpio = 22                # physical pin 15
+relay_active_high = true
