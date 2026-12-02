@@ -33,6 +33,9 @@ playlist can change with the seasons.
 Everything you need is in [`bathroom-disco/README.md`](bathroom-disco/README.md): setup on
 each Pi, wiring, music, and the options for cutting the lights.
 
+For the full wiring drawing, pin and terminal tables, and parts list, open
+[`docs/wiring-schematic.html`](docs/wiring-schematic.html) in a browser.
+
 Quick version, on each Pi:
 
 ```bash

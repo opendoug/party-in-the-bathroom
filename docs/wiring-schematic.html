@@ -1,0 +1,317 @@
+<title>Bathroom Disco Wiring</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one wide wiring drawing up top, reference tables below, read like a drawing set. */
+:root {
+  --bg: #f4f5f2;
+  --card: #ffffff;
+  --fg: #1c2320;
+  --muted: #5b6660;
+  --rule: #cdd3cd;
+  --zone-office: #e9ece7;
+  --zone-plenum: #e4e9e7;
+  --zone-bath: #efecef;
+  --mains: #c2410c;
+  --net: #2f62c9;
+  --pop: #c93a72;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131816; --card: #1a201e; --fg: #e3e8e4; --muted: #98a49e; --rule: #333e39;
+    --zone-office: #1a1f1d; --zone-plenum: #17201d; --zone-bath: #1e1b20;
+    --mains: #f2894a; --net: #7ea4f2; --pop: #f06b9c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131816; --card: #1a201e; --fg: #e3e8e4; --muted: #98a49e; --rule: #333e39;
+  --zone-office: #1a1f1d; --zone-plenum: #17201d; --zone-bath: #1e1b20;
+  --mains: #f2894a; --net: #7ea4f2; --pop: #f06b9c; color-scheme: dark;
+}
+
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--sans); font-size: 15px; line-height: 1.55;
+}
+.wrap {
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 56px;
+  display: grid; gap: 28px;
+}
+header { display: grid; gap: 6px; }
+.eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--pop); }
+h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin: 0; font-weight: 700; text-wrap: balance; }
+h2 { font-size: 19px; margin: 0 0 10px; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13.5px; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend svg { flex: none; }
+
+figure { margin: 0; display: grid; gap: 10px; }
+.scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); }
+.scroll svg { display: block; width: 100%; min-width: 880px; height: auto; }
+figcaption { font-size: 13.5px; color: var(--muted); max-width: 90ch; }
+
+/* drawing */
+.dia text { font-family: var(--sans); font-size: 11.5px; fill: var(--fg); }
+.dia .tb { font-weight: 600; font-size: 12.5px; }
+.dia .tm { font-family: var(--mono); font-size: 11px; }
+.dia .mut { fill: var(--muted); }
+.dia .tz { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; font-weight: 500; fill: var(--muted); }
+.dia .tmains { fill: var(--mains); }
+.dia .tnet { fill: var(--net); }
+.z-office { fill: var(--zone-office); }
+.z-plenum { fill: var(--zone-plenum); }
+.z-bath { fill: var(--zone-bath); }
+.wall { stroke: var(--fg); stroke-width: 3; }
+.ceiling { stroke: var(--fg); stroke-width: 3; stroke-dasharray: 14 6; }
+.box { fill: var(--card); stroke: var(--fg); stroke-width: 1.25; }
+.mbox { fill: var(--card); stroke: var(--mains); stroke-width: 2; }
+.lv { fill: none; stroke: var(--fg); stroke-width: 1.75; }
+.gnd { stroke: var(--muted); }
+.mains { fill: none; stroke: var(--mains); stroke-width: 2.5; }
+.net { fill: none; stroke: var(--net); stroke-width: 1.75; stroke-dasharray: 6 5; }
+.term { fill: var(--fg); }
+.f-mains { fill: var(--mains); }
+.f-net { fill: var(--net); }
+.btn { fill: var(--pop); }
+.beam { stroke: var(--pop); stroke-width: 1.5; stroke-dasharray: 2 4; fill: none; }
+.facet { stroke: var(--muted); stroke-width: 1; fill: none; }
+
+/* reference sections */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px; }
+.grid2 > * { min-width: 0; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+th { font: 600 11.5px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+td.code, code { font-family: var(--mono); font-size: 13px; }
+td.code { white-space: nowrap; }
+.who { display: inline-block; font: 500 11.5px/1 var(--mono); padding: 4px 7px; border-radius: 4px; border: 1px solid currentColor; white-space: nowrap; }
+.who.you { color: var(--fg); }
+.who.elec { color: var(--mains); }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 75ch; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Half Pint · one bathroom, one Pi</div>
+    <h1>Bathroom Disco Wiring</h1>
+    <p class="lede">Everything one bathroom needs, from the Pi in the back office to the button on the bathroom wall. Repeat the whole drawing for each bathroom. The router is shared.</p>
+  </header>
+
+  <div class="legend" aria-label="Legend">
+    <span><svg width="34" height="10" aria-hidden="true"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--fg)" stroke-width="2"/></svg>Low voltage (you can run it)</span>
+    <span><svg width="34" height="10" aria-hidden="true"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--muted)" stroke-width="2"/></svg>Ground / speaker −</span>
+    <span><svg width="34" height="10" aria-hidden="true"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--mains)" stroke-width="3"/></svg>120 V power</span>
+    <span><svg width="34" height="10" aria-hidden="true"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--net)" stroke-width="2" stroke-dasharray="6 5"/></svg>Network (Wi-Fi, no wire)</span>
+    <span><svg width="22" height="16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" rx="2" fill="none" stroke="var(--mains)" stroke-width="2"/></svg>Electrician installs</span>
+  </div>
+
+  <figure>
+    <div class="scroll">
+      <svg class="dia" viewBox="0 0 1200 760" role="img" aria-label="Wiring for one bathroom. In the back office, a Raspberry Pi connects to a wall button, an amplifier that drives a ceiling speaker, and a plug-in power relay that switches the disco ball and pinspot. The Pi tells a Shelly relay behind the bathroom light switch, over Wi-Fi, to turn the main light off and back on.">
+        <defs>
+          <marker id="ah-mains" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="f-mains" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="ah-net" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="f-net" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+
+        <!-- zones -->
+        <rect class="z-office" x="20" y="20" width="400" height="720"/>
+        <rect class="z-plenum" x="420" y="20" width="760" height="360"/>
+        <rect class="z-bath" x="420" y="380" width="760" height="360"/>
+        <line class="wall" x1="420" y1="20" x2="420" y2="740"/>
+        <line class="ceiling" x1="420" y1="380" x2="1180" y2="380"/>
+        <text class="tz" x="32" y="42">BACK OFFICE</text>
+        <text class="tz" x="434" y="42">ABOVE THE DROP CEILING</text>
+        <text class="tz" x="434" y="728">BATHROOM</text>
+
+        <!-- ===== wires (drawn first so boxes sit on top) ===== -->
+        <!-- button pair -->
+        <path class="lv" d="M230 90 H895 V590"/>
+        <path class="lv gnd" d="M230 105 H880 V590"/>
+        <text x="650" y="83" text-anchor="middle">Button · one twisted pair</text>
+        <!-- audio + speaker -->
+        <path class="lv" d="M230 210 H270"/>
+        <path class="lv" d="M390 200 H795 V380"/>
+        <path class="lv gnd" d="M390 215 H780 V380"/>
+        <text x="600" y="193" text-anchor="middle">Speaker wire · 16 AWG</text>
+        <!-- relay control pair -->
+        <path class="lv" d="M230 305 H460"/>
+        <path class="lv gnd" d="M230 325 H460"/>
+        <text x="345" y="297" text-anchor="middle">Relay control · one pair</text>
+        <!-- 120 V -->
+        <path class="mains" d="M675 262 V293" marker-end="url(#ah-mains)"/>
+        <text class="tmains" x="675" y="254" text-anchor="middle">New 120 V outlet circuit</text>
+        <path class="mains" d="M600 320 H630"/>
+        <path class="mains" d="M500 360 V455"/>
+        <path class="mains" d="M570 360 V380"/>
+        <path class="mains" d="M1150 58 V478" marker-end="url(#ah-mains)"/>
+        <text class="tmains" x="1172" y="50" text-anchor="end">Existing lighting circuit (120 V)</text>
+        <path class="mains" d="M1010 386 H1030 V480"/>
+        <!-- network -->
+        <path class="net" d="M135 360 V650"/>
+        <text class="tnet" x="145" y="508">Wi-Fi or Ethernet</text>
+        <path class="net" d="M230 690 H1090 V652" marker-end="url(#ah-net)"/>
+        <text class="tnet" x="660" y="682" text-anchor="middle">Wi-Fi: Pi tells Shelly “off now, back on in 20 s”</text>
+
+        <!-- ===== back office ===== -->
+        <rect class="box" x="40" y="60" width="190" height="300" rx="6"/>
+        <text class="tb" x="54" y="84">Raspberry Pi 4 or 5</text>
+        <text class="mut" x="54" y="100">runs disco.py</text>
+        <text class="tm" x="222" y="94" text-anchor="end">11 · GPIO17</text>
+        <text class="tm mut" x="222" y="109" text-anchor="end">9 · GND</text>
+        <text x="54" y="150">USB: “DISCO” stick</text>
+        <text class="mut" x="54" y="165">(the music)</text>
+        <text x="222" y="206" text-anchor="end">audio out</text>
+        <text class="mut" x="222" y="222" text-anchor="end">USB adapter on Pi 5</text>
+        <text class="tm" x="222" y="309" text-anchor="end">13 · GPIO27</text>
+        <text class="tm mut" x="222" y="329" text-anchor="end">14 · GND</text>
+        <text class="mut" x="54" y="262">5 V USB-C supply</text>
+        <text class="mut" x="54" y="277">monitor via KVM</text>
+        <circle class="term" cx="230" cy="90" r="3"/><circle class="term" cx="230" cy="105" r="3"/>
+        <circle class="term" cx="230" cy="210" r="3"/>
+        <circle class="term" cx="230" cy="305" r="3"/><circle class="term" cx="230" cy="325" r="3"/>
+
+        <rect class="box" x="270" y="175" width="120" height="70" rx="6"/>
+        <text class="tb" x="330" y="198" text-anchor="middle">Amplifier</text>
+        <text class="mut" x="330" y="214" text-anchor="middle">2 × 15 W class-D</text>
+        <text class="mut" x="330" y="230" text-anchor="middle">12 V supply</text>
+        <circle class="term" cx="390" cy="200" r="3"/><circle class="term" cx="390" cy="215" r="3"/>
+
+        <rect class="box" x="40" y="650" width="190" height="60" rx="6"/>
+        <text class="tb" x="135" y="676" text-anchor="middle">Shop router / Wi-Fi</text>
+        <text class="mut" x="135" y="693" text-anchor="middle">shared by all bathrooms</text>
+
+        <!-- ===== above the ceiling ===== -->
+        <rect class="box" x="460" y="280" width="140" height="80" rx="6"/>
+        <text class="tb" x="535" y="304" text-anchor="middle">IoT Power Relay</text>
+        <text class="mut" x="535" y="320" text-anchor="middle">plug-in, low-V input</text>
+        <text class="mut" x="535" y="336" text-anchor="middle">“normally OFF” outlets</text>
+        <circle class="term" cx="460" cy="305" r="3"/><circle class="term" cx="460" cy="325" r="3"/>
+
+        <rect class="mbox" x="630" y="295" width="90" height="50" rx="4"/>
+        <text class="tb" x="675" y="316" text-anchor="middle">Outlet</text>
+        <text class="mut" x="675" y="332" text-anchor="middle">in the ceiling</text>
+
+        <!-- ===== bathroom ===== -->
+        <!-- disco ball -->
+        <circle class="box" cx="500" cy="480" r="25"/>
+        <ellipse class="facet" cx="500" cy="480" rx="11" ry="25"/>
+        <line class="facet" x1="475" y1="480" x2="525" y2="480"/>
+        <line class="facet" x1="479" y1="467" x2="521" y2="467"/>
+        <line class="facet" x1="479" y1="493" x2="521" y2="493"/>
+        <text x="500" y="524" text-anchor="middle">Mirror ball + motor</text>
+        <!-- pinspot -->
+        <path class="box" d="M561 380 H579 L586 400 H554 Z"/>
+        <path class="beam" d="M566 402 L518 462"/>
+        <text x="594" y="398">LED pinspot</text>
+
+        <!-- speaker -->
+        <rect class="box" x="765" y="380" width="45" height="8"/>
+        <path class="box" d="M770 388 H805 L815 406 H760 Z"/>
+        <text x="787" y="426" text-anchor="middle">Ceiling speaker</text>
+        <text class="mut" x="787" y="441" text-anchor="middle">8 Ω</text>
+
+        <!-- button -->
+        <rect class="box" x="858" y="590" width="60" height="60" rx="6"/>
+        <circle class="btn" cx="888" cy="620" r="16"/>
+        <text class="tb" x="848" y="615" text-anchor="end">Wall button</text>
+        <text class="mut" x="848" y="631" text-anchor="end">normally open</text>
+
+        <!-- main light -->
+        <rect class="mbox" x="950" y="380" width="60" height="12"/>
+        <text class="tb" x="975" y="412" text-anchor="middle">Main light</text>
+        <text class="mut" x="975" y="427" text-anchor="middle">existing</text>
+
+        <!-- Shelly in the switch box -->
+        <rect class="mbox" x="1000" y="480" width="175" height="170" rx="6"/>
+        <text class="tb" x="1012" y="503">Shelly 1 Gen3</text>
+        <text class="mut" x="1012" y="519">in the switch's wall box</text>
+        <text class="tm" x="1012" y="545">L  ← hot from breaker</text>
+        <text class="tm" x="1012" y="560">N  ← neutral</text>
+        <text class="tm" x="1012" y="575">I  ← jumper from L</text>
+        <text class="tm" x="1012" y="590">O  → main light</text>
+        <text class="tm" x="1012" y="605">SW ← existing switch</text>
+        <text class="mut" x="1012" y="633">switch stays on the wall</text>
+      </svg>
+    </div>
+    <figcaption>The Pi is the only thing with logic in it. It reads the button and drives two outputs directly: the amplifier and the plug-in power relay. It reaches the lights over Wi-Fi only. If the Pi dies mid-show, the Shelly turns the light back on by itself, and the relay's outlets go back to off.</figcaption>
+  </figure>
+
+  <section class="grid2">
+    <div>
+      <h2>Pi connections</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Pi pin</th><th>Goes to</th><th>Cable</th></tr></thead>
+          <tbody>
+            <tr><td class="code">11 · GPIO17</td><td>Wall button, one side</td><td rowspan="2">One twisted pair (e.g. Cat6 plenum)</td></tr>
+            <tr><td class="code">9 · GND</td><td>Wall button, other side</td></tr>
+            <tr><td class="code">13 · GPIO27</td><td>IoT Power Relay input +</td><td rowspan="2">One twisted pair</td></tr>
+            <tr><td class="code">14 · GND</td><td>IoT Power Relay input −</td></tr>
+            <tr><td class="code">Audio out</td><td>Amplifier line in</td><td>3.5 mm cable, or USB audio adapter on a Pi 5</td></tr>
+            <tr><td class="code">Amp + / −</td><td>Ceiling speaker + / −</td><td>16 AWG speaker wire, plenum-rated</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h2>Shelly terminals</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Terminal</th><th>Connects to</th></tr></thead>
+          <tbody>
+            <tr><td class="code">L</td><td>Hot from the lighting breaker</td></tr>
+            <tr><td class="code">N</td><td>Neutral (needed to power the Shelly)</td></tr>
+            <tr><td class="code">I</td><td>Jumper from L (feeds the relay contact)</td></tr>
+            <tr><td class="code">O</td><td>Switched hot to the main light</td></tr>
+            <tr><td class="code">SW</td><td>Existing wall switch, so it still works</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lede" style="margin-top:10px">Terminal names and jumpers differ between Shelly models. The electrician should follow the diagram for the exact model bought. No neutral in the box: use a Shelly 1L Gen3. Installing at the panel instead: a Shelly Pro 1 on Ethernet.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Parts for one bathroom</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Part</th><th>Where it goes</th><th>Installed by</th></tr></thead>
+        <tbody>
+          <tr><td>Raspberry Pi 4 (2 GB+) or Pi 5, official power supply, microSD for the OS</td><td>Back office</td><td><span class="who you">You</span></td></tr>
+          <tr><td>USB stick named <code>DISCO</code> with the music</td><td>Plugged into the Pi</td><td><span class="who you">You</span></td></tr>
+          <tr><td>USB audio adapter (Pi 5 only; a Pi 4 has a headphone jack)</td><td>Plugged into the Pi</td><td><span class="who you">You</span></td></tr>
+          <tr><td>2 × 15 W class-D amplifier board with 12 V supply</td><td>Back office</td><td><span class="who you">You</span></td></tr>
+          <tr><td>6.5″ 8 Ω ceiling speaker</td><td>Replaces a ceiling tile</td><td><span class="who you">You</span></td></tr>
+          <tr><td>Momentary push button, normally open, with wall plate</td><td>Bathroom wall</td><td><span class="who you">You</span></td></tr>
+          <tr><td>Cat6 plenum (CMP) cable, two runs; 16 AWG plenum (CL2P) speaker wire</td><td>Back office to bathroom, through the ceiling</td><td><span class="who you">You</span></td></tr>
+          <tr><td>Digital Loggers IoT Power Relay</td><td>Above the ceiling, plugged into the new outlet</td><td><span class="who you">You</span></td></tr>
+          <tr><td>Mirror ball with motor, LED pinspot</td><td>Bathroom ceiling, plugged into the relay</td><td><span class="who you">You</span></td></tr>
+          <tr><td>Outlet above the ceiling, on a new or existing circuit</td><td>Above the ceiling, near the ball</td><td><span class="who elec">Electrician</span></td></tr>
+          <tr><td>Shelly 1 Gen3 (or 1L Gen3 / Pro 1, see above)</td><td>Behind the light switch</td><td><span class="who elec">Electrician</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Before you buy or wire</h2>
+    <ul>
+      <li><strong>No outlet in the ceiling?</strong> Use a 12 V LED pinspot and a 12 V or battery mirror-ball motor. Then nothing in the bathroom is 120 V, the outlet goes away, and only the Shelly needs an electrician.</li>
+      <li><strong>Plenum cable.</strong> If the space above the drop ceiling is used for return air, every cable in it must be plenum-rated (CMP or CL2P).</li>
+      <li><strong>Don't make the room fully dark.</strong> Keep a night-light or emergency light on a separate circuit. The pinspot also helps.</li>
+      <li><strong>Option B, no Wi-Fi.</strong> The electrician puts a pilot relay (e.g. Functional Devices RIB) in the light circuit, using its normally-closed contact. The Pi drives it from pin 15 (GPIO22) and pin 20 (GND) through a small relay module. Set <code>mode = "relay"</code> in <code>config.toml</code>.</li>
+      <li><strong>Check the IoT Power Relay spec</strong> for the model you buy. It is designed to be driven by a Pi's 3.3 V pin, but confirm the input range on the current version.</li>
+    </ul>
+  </section>
+</div>
